@@ -93,11 +93,11 @@ export default function AddMoi() {
     <div className="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Button Group for Navigation */}
-        <div className="text-center mb-8 space-x-4">
+        <div className="text-center mb-8 space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center sm:items-center">
           {/* Button to Navigate to Moi List */}
           <button
             onClick={() => navigate(`/moi/list/${eventId}`)}
-            className="py-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+            className="w-full sm:w-auto py-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
           >
             Go to Moi List
           </button>
@@ -105,7 +105,7 @@ export default function AddMoi() {
           {/* Button to Navigate to QR Code Page */}
           <button
             onClick={() => navigate(`/event/qrcode/${eventId}`)}  // Navigate to QR code page
-            className="py-2 px-4 bg-green-600 text-white rounded-md hover:bg-green-700"
+            className="w-full sm:w-auto py-2 px-4 bg-green-600 text-white rounded-md hover:bg-green-700"
           >
             Go to QR Code Page
           </button>
@@ -113,7 +113,7 @@ export default function AddMoi() {
           {/* Button to Navigate to Event Create Page */}
           <button
             onClick={() => navigate('/events')}  // Navigate to event create page
-            className="py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            className="w-full sm:w-auto py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700"
           >
             Create an Event
           </button>
