@@ -130,7 +130,7 @@ export default function AddMoi() {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                className="mt-1 block w-full sm:w-96 md:w-1/2 lg:w-1/3 xl:w-1/4 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2 px-4"  // Adjusted size
               />
             </div>
             <div>
@@ -140,7 +140,7 @@ export default function AddMoi() {
                 required
                 value={formData.place}
                 onChange={(e) => setFormData({ ...formData, place: e.target.value })}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                className="mt-1 block w-full sm:w-96 md:w-1/2 lg:w-1/3 xl:w-1/4 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2 px-4"  // Adjusted size
               />
             </div>
             <div>
@@ -150,7 +150,7 @@ export default function AddMoi() {
                 required
                 value={formData.relation}
                 onChange={(e) => setFormData({ ...formData, relation: e.target.value })}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                className="mt-1 block w-full sm:w-96 md:w-1/2 lg:w-1/3 xl:w-1/4 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2 px-4"  // Adjusted size
               />
             </div>
             <div>
@@ -160,7 +160,7 @@ export default function AddMoi() {
                 required
                 value={formData.designation}
                 onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                className="mt-1 block w-full sm:w-96 md:w-1/2 lg:w-1/3 xl:w-1/4 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2 px-4"  // Adjusted size
               />
             </div>
             <div>
@@ -170,7 +170,7 @@ export default function AddMoi() {
                 required
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                className="mt-1 block w-full sm:w-96 md:w-1/2 lg:w-1/3 xl:w-1/4 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-2 px-4"  // Adjusted size
               />
             </div>
             <button
