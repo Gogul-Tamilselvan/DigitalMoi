@@ -3,6 +3,8 @@ import { db, auth } from '../hook/fireBase';
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { onAuthStateChanged } from 'firebase/auth';
+import { Timestamp } from 'firebase/firestore';
 
 export default function EventCreate() {
   const navigate = useNavigate();
@@ -13,37 +15,45 @@ export default function EventCreate() {
     date: '',
     phoneNumber: ''
   });
+  const [user, setUser] = useState(null);
 
-  // Redirect to sign-up page if not logged in
   useEffect(() => {
-    if (!auth.currentUser) {
-      navigate('/signup'); // Redirect to sign-up page if not logged in
-    } else {
-      fetchEvents(); // Fetch events if the user is authenticated
-    }
-  }, []);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setUser(user);
+        fetchEvents(user.uid); // Fetch events when the user is authenticated
+      } else {
+        navigate('/signup');
+      }
+    });
+
+    return () => unsubscribe();
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!user) return;
+
     try {
       await addDoc(collection(db, 'events'), {
         ...formData,
-        userId: auth.currentUser.uid,
-        createdAt: new Date()
+        userId: user.uid,
+        createdAt: Timestamp.fromDate(new Date()) // Use Firestore Timestamp
       });
       toast.success('Event created successfully!');
-      fetchEvents();
+      fetchEvents(user.uid);
       setFormData({ ownerName: '', eventName: '', date: '', phoneNumber: '' });
     } catch (error) {
       toast.error('Failed to create event');
+      console.error('Error creating event:', error);
     }
   };
 
-  const fetchEvents = async () => {
+  const fetchEvents = async (userId) => {
     try {
       const q = query(
         collection(db, 'events'),
-        where('userId', '==', auth.currentUser.uid)
+        where('userId', '==', userId)
       );
       const querySnapshot = await getDocs(q);
       const eventsList = querySnapshot.docs.map(doc => ({
@@ -53,6 +63,7 @@ export default function EventCreate() {
       setEvents(eventsList);
     } catch (error) {
       toast.error('Failed to fetch events');
+      console.error('Error fetching events:', error);
     }
   };
 
@@ -70,8 +81,8 @@ export default function EventCreate() {
                 type="text"
                 required
                 value={formData.ownerName}
-                onChange={(e) => setFormData({...formData, ownerName: e.target.value})}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
+                className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out p-3 text-base"
               />
             </div>
             <div>
@@ -82,8 +93,8 @@ export default function EventCreate() {
                 type="text"
                 required
                 value={formData.eventName}
-                onChange={(e) => setFormData({...formData, eventName: e.target.value})}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                onChange={(e) => setFormData({ ...formData, eventName: e.target.value })}
+                className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out p-3 text-base"
               />
             </div>
             <div>
@@ -94,8 +105,8 @@ export default function EventCreate() {
                 type="date"
                 required
                 value={formData.date}
-                onChange={(e) => setFormData({...formData, date: e.target.value})}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out p-3 text-base"
               />
             </div>
             <div>
@@ -106,13 +117,13 @@ export default function EventCreate() {
                 type="tel"
                 required
                 value={formData.phoneNumber}
-                onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
+                className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out p-3 text-base"
               />
             </div>
             <button
               type="submit"
-              className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
+              className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               Create Event
             </button>
